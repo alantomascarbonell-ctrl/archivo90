@@ -193,3 +193,15 @@ input:focus{border-color:var(--yellow)}
 .ed-txt small{font:500 10px 'IBM Plex Mono',monospace;color:var(--yellow)}
 .ed-txt h3{margin-top:6px;font:400 clamp(30px,8vw,38px)/.95 'Anton',sans-serif;text-transform:uppercase}
 .ed-num{position:absolute;right:16px;bottom:-22px;font:italic 400 110px/1 'Anton',sans-serif;color:rgba(255,255,255,.2)}
+.firma-archivo90 {
+  text-align: center;
+  padding: 25px 10px;
+  margin-top: 35px;
+  color: #f5e51b;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  opacity: 0.75;
+  border-top: 1px solid rgba(245, 229, 27, 0.25);
+}
