@@ -1,4 +1,3 @@
-
 // ============================================
 // ARCHIVO90 - SERVIDOR LOCAL
 // ESPN API - FIXTURES MULTILIGA
@@ -12,9 +11,8 @@ const PUERTO = 3000;
 const ZONA = 'America/Argentina/Buenos_Aires';
 const CACHE_MS = 60 * 1000;
 
-// ============================================
-// COMPETICIONES DISPONIBLES
-// ============================================
+// Carpeta con los archivos de la página (la misma que publica Cloudflare).
+const PUBLICA = path.join(__dirname, 'public');
 
 const LIGAS = [
   { codigo: 'arg.1', nombre: 'Liga Profesional' },
@@ -26,46 +24,32 @@ const LIGAS = [
   { codigo: 'uefa.champions', nombre: 'Champions League' }
 ];
 
-// ============================================
-// ESTADOS DE LOS PARTIDOS
-// ============================================
+const ESTADOS = { pre: 'próximo', in: 'en juego', post: 'finalizado' };
 
-const ESTADOS = {
-  pre: 'próximo',
-  in: 'en juego',
-  post: 'finalizado'
+// Tipos de archivo que el servidor puede entregar.
+const TIPOS = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.png': 'image/png',
+  '.webp': 'image/webp',
+  '.svg': 'image/svg+xml'
 };
-
-// ============================================
-// ARCHIVOS DE LA PÁGINA
-// ============================================
-
-const ARCHIVOS = {
-  'index.html': 'text/html; charset=utf-8',
-  'styles.css': 'text/css; charset=utf-8',
-  'scripts.js': 'text/javascript; charset=utf-8'
-};
-
-// ============================================
-// SISTEMA DE CACHÉ
-// ============================================
 
 const cache = new Map();
 
 // ============================================
-// OBTENER PARTIDOS DE UNA LIGA
+// ESPN
 // ============================================
 
 async function partidosDeLiga(liga, fecha) {
-
   const fechaESPN = fecha.replaceAll('-', '');
-
   const url =
     `https://site.api.espn.com/apis/site/v2/sports/soccer/${liga.codigo}/scoreboard?dates=${fechaESPN}`;
 
-  const respuesta = await fetch(url, {
-    signal: AbortSignal.timeout(10000)
-  });
+  const respuesta = await fetch(url, { signal: AbortSignal.timeout(10000) });
 
   if (!respuesta.ok) {
     throw new Error(`ESPN respondió ${respuesta.status}`);
@@ -74,23 +58,12 @@ async function partidosDeLiga(liga, fecha) {
   const data = await respuesta.json();
 
   return (data.events ?? []).map(evento => {
-
     const competicion = evento.competitions?.[0];
-
-    const local = competicion?.competitors?.find(
-      equipo => equipo.homeAway === 'home'
-    );
-
-    const visitante = competicion?.competitors?.find(
-      equipo => equipo.homeAway === 'away'
-    );
-
+    const local = competicion?.competitors?.find(e => e.homeAway === 'home');
+    const visitante = competicion?.competitors?.find(e => e.homeAway === 'away');
     const equipoLocal = local?.team ?? {};
     const equipoVisitante = visitante?.team ?? {};
-
-    const estadoESPN = evento.status?.type?.state;
-
-    const estado = ESTADOS[estadoESPN] ?? 'próximo';
+    const estado = ESTADOS[evento.status?.type?.state] ?? 'próximo';
 
     const hayMarcador =
       estado !== 'próximo' &&
@@ -98,70 +71,31 @@ async function partidosDeLiga(liga, fecha) {
       visitante?.score !== undefined;
 
     return {
-
       id: evento.id ?? null,
-
       fecha,
-
-      hora: new Date(evento.date).toLocaleTimeString(
-        'es-AR',
-        {
-          timeZone: ZONA,
-          hour: '2-digit',
-          minute: '2-digit',
-          hour12: false
-        }
-      ),
-
+      hora: new Date(evento.date).toLocaleTimeString('es-AR', {
+        timeZone: ZONA,
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      }),
       local: equipoLocal.displayName ?? 'Desconocido',
-
       visitante: equipoVisitante.displayName ?? 'Desconocido',
-
-      escudoLocal:
-        equipoLocal.logos?.[0]?.href ??
-        equipoLocal.logo ??
-        null,
-
-      escudoVisitante:
-        equipoVisitante.logos?.[0]?.href ??
-        equipoVisitante.logo ??
-        null,
-
-      abreviaturaLocal:
-        equipoLocal.abbreviation ?? null,
-
-      abreviaturaVisitante:
-        equipoVisitante.abbreviation ?? null,
-
+      escudoLocal: equipoLocal.logos?.[0]?.href ?? equipoLocal.logo ?? null,
+      escudoVisitante: equipoVisitante.logos?.[0]?.href ?? equipoVisitante.logo ?? null,
+      abreviaturaLocal: equipoLocal.abbreviation ?? null,
+      abreviaturaVisitante: equipoVisitante.abbreviation ?? null,
       comp: liga.nombre,
-
       estado,
-
-      detalleEstado:
-        evento.status?.type?.shortDetail ?? null,
-
-      golesLocal: hayMarcador
-        ? Number(local.score)
-        : null,
-
-      golesVisitante: hayMarcador
-        ? Number(visitante.score)
-        : null,
-
-      estadio:
-        competicion?.venue?.fullName ?? null
-
+      detalleEstado: evento.status?.type?.shortDetail ?? null,
+      golesLocal: hayMarcador ? Number(local.score) : null,
+      golesVisitante: hayMarcador ? Number(visitante.score) : null,
+      estadio: competicion?.venue?.fullName ?? null
     };
-
   });
 }
 
-// ============================================
-// OBTENER FIXTURES DE TODAS LAS LIGAS
-// ============================================
-
 async function fixtures(fecha) {
-
   const guardado = cache.get(fecha);
 
   if (guardado && Date.now() - guardado.t < CACHE_MS) {
@@ -169,213 +103,106 @@ async function fixtures(fecha) {
     return guardado.datos;
   }
 
-  console.log('');
-  console.log('================================');
-  console.log(' ARCHIVO90 - CONSULTANDO ESPN');
-  console.log(` Fecha: ${fecha}`);
-  console.log('================================');
+  console.log(`\nARCHIVO90 - Consultando ESPN: ${fecha}`);
 
   const resultados = await Promise.allSettled(
-
-    LIGAS.map(async liga => {
-
-      const partidos = await partidosDeLiga(liga, fecha);
-
-      console.log(
-        `${liga.nombre}: ${partidos.length} partidos`
-      );
-
-      return {
-        liga: liga.nombre,
-        partidos
-      };
-
-    })
-
+    LIGAS.map(liga => partidosDeLiga(liga, fecha))
   );
 
-  // Identificar errores individuales.
-
-  resultados.forEach((resultado, i) => {
-
-    if (resultado.status === 'rejected') {
-
-      console.log(
-        `${LIGAS[i].nombre}: ERROR - ${resultado.reason.message}`
-      );
-
-    }
-
+  resultados.forEach((r, i) => {
+    console.log(
+      r.status === 'fulfilled'
+        ? `${LIGAS[i].nombre}: ${r.value.length} partidos`
+        : `${LIGAS[i].nombre}: ERROR - ${r.reason.message}`
+    );
   });
 
-  // Conservar las ligas que respondieron correctamente.
-
-  const listas = resultados
-    .filter(resultado => resultado.status === 'fulfilled')
-    .map(resultado => resultado.value);
+  const listas = resultados.filter(r => r.status === 'fulfilled');
 
   if (listas.length === 0) {
     throw new Error('Todas las consultas a ESPN fallaron');
   }
 
-  // Unificar todos los encuentros.
-
   const datos = listas
-    .flatMap(resultado => resultado.partidos)
+    .flatMap(r => r.value)
     .sort((a, b) => a.hora.localeCompare(b.hora));
 
-  // Guardar en caché.
-
-  cache.set(fecha, {
-    t: Date.now(),
-    datos
-  });
-
-  console.log('================================');
-  console.log(`TOTAL: ${datos.length} partidos`);
-  console.log('================================');
-  console.log('');
+  cache.set(fecha, { t: Date.now(), datos });
+  console.log(`TOTAL: ${datos.length} partidos\n`);
 
   return datos;
 }
 
-// ============================================
-// VALIDAR FECHA
-// ============================================
-
 function fechaValida(fecha) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha)) return false;
 
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha)) {
-    return false;
-  }
+  const f = new Date(`${fecha}T12:00:00Z`);
 
-  const fechaObjeto = new Date(`${fecha}T12:00:00Z`);
+  return !Number.isNaN(f.getTime()) && f.toISOString().slice(0, 10) === fecha;
+}
 
-  return (
-    !Number.isNaN(fechaObjeto.getTime()) &&
-    fechaObjeto.toISOString().slice(0, 10) === fecha
-  );
-
+function responderJSON(res, estado, datos) {
+  res.writeHead(estado, {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Cache-Control': 'no-store'
+  });
+  res.end(JSON.stringify(datos));
 }
 
 // ============================================
-// CREAR SERVIDOR
+// SERVIDOR
 // ============================================
 
 const servidor = http.createServer(async (req, res) => {
-
   const url = new URL(req.url, 'http://localhost');
 
-  // ==========================================
-  // API DE FIXTURES
-  // ==========================================
-
   if (url.pathname === '/api/fixtures') {
-
     const fecha = url.searchParams.get('fecha') ?? '';
 
     if (!fechaValida(fecha)) {
-
-      res.writeHead(400, {
-        'Content-Type': 'application/json; charset=utf-8'
-      });
-
-      return res.end(JSON.stringify({
-        error: 'Fecha inválida. Usar AAAA-MM-DD'
-      }));
-
+      return responderJSON(res, 400, { error: 'Fecha inválida. Usar AAAA-MM-DD' });
     }
 
     try {
-
       const partidos = await fixtures(fecha);
-
-      res.writeHead(200, {
-        'Content-Type': 'application/json; charset=utf-8',
-        'Cache-Control': 'no-store'
-      });
-
-      return res.end(JSON.stringify({
-
-        fecha,
-
-        cantidad: partidos.length,
-
-        partidos
-
-      }));
-
+      return responderJSON(res, 200, { fecha, cantidad: partidos.length, partidos });
     } catch (error) {
-
       console.error('Error general:', error.message);
-
-      res.writeHead(502, {
-        'Content-Type': 'application/json; charset=utf-8'
-      });
-
-      return res.end(JSON.stringify({
-        error: 'No se pudieron obtener los partidos de ESPN'
-      }));
-
+      return responderJSON(res, 502, { error: 'No se pudieron obtener los partidos de ESPN' });
     }
-
   }
 
-  // ==========================================
-  // ENTREGAR ARCHIVOS DE LA PÁGINA
-  // ==========================================
+  // Archivos de la carpeta public (incluidas las imágenes).
+  let pedido;
 
-  const nombre =
-    url.pathname === '/'
-      ? 'index.html'
-      : path.basename(url.pathname);
+  try {
+    pedido = decodeURIComponent(url.pathname);
+  } catch {
+    res.writeHead(400);
+    return res.end('Dirección inválida');
+  }
 
-  if (!ARCHIVOS[nombre]) {
+  const archivo = path.join(PUBLICA, pedido === '/' ? 'index.html' : pedido);
+  const tipo = TIPOS[path.extname(archivo).toLowerCase()];
 
+  // Nunca salir de la carpeta public.
+  if (!archivo.startsWith(PUBLICA + path.sep) || !tipo) {
     res.writeHead(404);
-
     return res.end('No encontrado');
-
   }
 
-  fs.readFile(
-    path.join(__dirname, nombre),
-    (error, contenido) => {
-
-      if (error) {
-
-        res.writeHead(500);
-
-        return res.end('Error leyendo el archivo');
-
-      }
-
-      res.writeHead(200, {
-        'Content-Type': ARCHIVOS[nombre]
-      });
-
-      res.end(contenido);
-
+  fs.readFile(archivo, (error, contenido) => {
+    if (error) {
+      res.writeHead(404);
+      return res.end('No encontrado');
     }
 
-  );
-
+    res.writeHead(200, { 'Content-Type': tipo });
+    res.end(contenido);
+  });
 });
 
-// ============================================
-// INICIAR SERVIDOR
-// ============================================
-
-servidor.listen(PUERTO, () => {
-
-  console.log('');
-  console.log('================================');
-  console.log('       ARCHIVO90 INICIADO');
-  console.log('================================');
-  console.log(`Página: http://localhost:${PUERTO}`);
-  console.log(`API: http://localhost:${PUERTO}/api/fixtures`);
-  console.log(`Competiciones: ${LIGAS.length}`);
-  console.log('================================');
-  console.log('');
-
+// Solo se abre en tu computadora, no en la red.
+servidor.listen(PUERTO, '127.0.0.1', () => {
+  console.log(`\nARCHIVO90 INICIADO: http://localhost:${PUERTO}\n`);
 });
