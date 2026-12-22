@@ -124,12 +124,14 @@ footer{margin-top:24px;text-align:center;font:500 10px 'IBM Plex Mono',monospace
   .form{grid-template-columns:1fr}
 }
 
-/* Celular y tablet: las fotos pasan debajo del panel, como recortes */
+/* Celular y tablet: estadios tenues en el fondo rojo del logo */
 @media (max-width:1099px){
-  body{display:flex;flex-wrap:wrap;align-content:flex-start}
-  .mast,.nav{width:100%}
-  body .recorte{display:block;position:static;order:3;flex:1 0 46%;width:auto;max-width:none;height:190px;margin:6px 4px;border:3px solid var(--blanco)}
-}
-@media (min-width:700px) and (max-width:1099px){
-  body .recorte{flex-basis:30%;height:230px}
+  .estadio{visibility:hidden}
+  .mast{
+    background:
+      linear-gradient(rgba(227,34,39,.72),rgba(227,34,39,.72)),
+      url("assets/images/retro/camp-nou-90s.png") left center/50% auto no-repeat,
+      url("assets/images/retro/anfield-90s.png") right center/50% auto no-repeat,
+      var(--rojo);
+  }
 }
