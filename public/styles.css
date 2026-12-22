@@ -1,207 +1,125 @@
-/* ============ ESTILOS ============ */
-:root{
-  --red:#e32227; --yellow:#f5e51b; --ink:#0e0e0e; --paper:#f4efe4;
-  --panel:#181818; --line:#3a3a3a; --muted:#a8a39a;
-  color-scheme:dark; box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
-}
-html{scroll-padding-top:70px}
-*,*::before,*::after{box-sizing:inherit;margin:0;padding:0}
-body{background:var(--ink);color:var(--paper);font:600 18px/1.25 'Barlow Condensed',sans-serif;min-height:100vh;
-  /* grano de papel impreso */
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='.8' numOctaves='2'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
-button,input,select{font:inherit;color:inherit}
-button{cursor:pointer;background:none;border:0}
-:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
-.wrap{width:min(960px,calc(100% - 28px));margin:0 auto}
-.mono{font-family:'IBM Plex Mono',monospace;font-weight:500}
+/* ============ ARCHIVO90 · ESTILOS ============ */
+:root{--bg:#050505;--panel:#151515;--gris:#242424;--rojo:#e32227;--amarillo:#f5e51b;--blanco:#f4f0e8;--muted:#a8a39a;color-scheme:dark}
 
-/* Cabecera: franja roja con logo inclinado */
-.mast{background:var(--red);border-bottom:6px solid var(--yellow);position:relative;overflow:hidden;padding:18px 0 20px}
-.mast::before{content:"";position:absolute;inset:0;background:radial-gradient(rgba(0,0,0,.28) 1.2px,transparent 1.6px) 0 0/7px 7px;mask-image:linear-gradient(90deg,transparent 35%,#000)}
-.mast .wrap{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
-.logo{font:italic 400 clamp(54px,13vw,120px)/.8 'Archivo Black',sans-serif;letter-spacing:-.06em;transform:skew(-7deg);text-shadow:5px 5px 0 var(--ink)}
-.logo b{color:var(--yellow)}
-.lema{font:400 clamp(20px,4vw,34px)/.95 'Anton',sans-serif;text-align:right;text-transform:uppercase;font-style:italic;text-shadow:3px 3px 0 var(--ink)}
+/* FOTOS: poné los archivos en public/assets/images/retro/ */
+.estadio.izq{background-image:url("assets/images/retro/camp-nou-90s.png")}
+.estadio.der{background-image:url("assets/images/retro/anfield-90s.png")}
+.r-zidane{background-image:url("assets/images/retro/zidane-90s.png")}
+.r-grafico{background-image:url("assets/images/retro/el-grafico-90s.png")}
+.r-maradona{background-image:url("assets/images/retro/maradona-90s.png")}
+.r-ronaldo{background-image:url("assets/images/retro/ronaldo-90s.png")}
+.r-bernabeu{background-image:url("assets/images/retro/bernabeu-90s.png")}
+.r-extra{background-image:url("assets/images/retro/football-90s-01.png")}
+.r-final{background-image:url("assets/images/retro/football-90s-02.png")}
+.r-abajo{background-image:url("assets/images/retro/football-90s-03.png")}
 
-/* Cinta amarilla */
-.tira{background:var(--yellow);color:var(--ink);overflow:hidden;white-space:nowrap;font:700 12px/1 'IBM Plex Mono',monospace;padding:7px 0}
-.tira span{display:inline-block;padding-left:100%;animation:corre 38s linear infinite}
-@keyframes corre{to{transform:translateX(-100%)}}
-@media (prefers-reduced-motion:reduce){.tira span{animation:none;padding:0}}
-
-/* Navegación: tres pestañas pegadas arriba */
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--ink);z-index:19}
-.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--ink);border-bottom:2px solid var(--line)}
-.nav .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
-.tab{padding:11px 6px 9px;text-align:center;border-bottom:5px solid transparent;font:400 clamp(15px,4.2vw,24px)/1 'Anton',sans-serif;text-transform:uppercase;color:var(--muted)}
-.tab small{display:block;margin-top:4px;font:500 10px 'IBM Plex Mono',monospace;color:#777;text-transform:none}
-.tab[aria-selected=true]{color:var(--ink);background:var(--yellow);border-bottom-color:var(--red)}
-.tab[aria-selected=true] small{color:var(--ink)}
-.tab+.tab{border-left:1px solid var(--line)}
-
-/* Portada de cada vista */
-.hero{margin:22px 0;min-height:200px;position:relative;overflow:hidden;border:2px solid var(--paper);padding:22px;display:flex;flex-direction:column;justify-content:flex-end;
-  background:radial-gradient(rgba(245,229,27,.22) 1.5px,transparent 2px) 0 0/9px 9px,linear-gradient(115deg,#2a0405,#0e0e0e 70%)}
-.hero h1{font:italic 400 clamp(46px,11vw,96px)/.86 'Anton',sans-serif;text-transform:uppercase;max-width:9em;position:relative}
-.hero p{margin-top:10px;max-width:30em;color:var(--muted);font-size:19px;position:relative}
-.hero .num{position:absolute;right:-6px;top:-18px;font:italic 400 190px/1 'Anton',sans-serif;color:rgba(227,34,39,.55)}
-.aviso{border-left:5px solid var(--yellow);background:var(--panel);padding:10px 14px;margin-bottom:16px;font:500 12px/1.5 'IBM Plex Mono',monospace;color:var(--muted)}
-.aviso b{color:var(--yellow)}
-
-
-/* Formulario */
-.form{display:grid;grid-template-columns:1fr 1fr;gap:18px 14px;background:var(--panel);border:2px solid var(--paper);padding:20px;margin-bottom:30px}
-.campo{display:flex;flex-direction:column;gap:6px;min-width:0}
-.campo.full,fieldset.full{grid-column:1/-1}
-label,legend{font:700 12px 'IBM Plex Mono',monospace;color:var(--yellow)}
-input[type=text],input[type=number],input[type=date]{width:100%;background:var(--ink);border:0;border-bottom:3px solid var(--line);padding:10px 8px;font-size:20px;font-weight:700;border-radius:0}
-input:focus{border-bottom-color:var(--yellow);outline:none}
-fieldset{border:0;display:flex;flex-wrap:wrap;gap:8px}
-fieldset legend{width:100%;margin-bottom:6px}
-.opc{flex:1 1 140px}
-.opc input{position:absolute;opacity:0}
-.opc span{display:block;text-align:center;padding:11px 8px;border:2px solid var(--line);font:400 18px/1.1 'Anton',sans-serif;text-transform:uppercase;color:var(--paper)}
-.opc input:checked+span{background:var(--red);border-color:var(--yellow)}
-.opc input:focus-visible+span{outline:3px solid var(--yellow)}
-.guardar{grid-column:1/-1;background:var(--yellow);color:var(--ink);padding:15px;font:400 26px 'Anton',sans-serif;text-transform:uppercase;box-shadow:5px 5px 0 var(--red)}
-.guardar:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--red)}
-.ok{grid-column:1/-1;color:var(--yellow);font:700 13px 'IBM Plex Mono',monospace}
-
-/* Estadísticas tipo página impresa */
-.cifras{display:grid;grid-template-columns:repeat(2,1fr);border:2px solid var(--paper);margin-bottom:26px}
-.cifra{padding:16px 14px;border:1px solid var(--line);background:var(--panel)}
-.cifra strong{display:block;font:400 clamp(46px,12vw,72px)/.9 'Anton',sans-serif;color:var(--yellow)}
-.cifra span{font:700 11px 'IBM Plex Mono',monospace;color:var(--muted)}
-.cifra:first-child{grid-column:1/-1;background:var(--red)}
-.cifra:first-child strong{color:#fff;font-size:clamp(70px,20vw,120px)} .cifra:first-child span{color:#fff}
-.tablas{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-bottom:30px}
-.tabla h3,.titulo{font:italic 400 28px/1 'Anton',sans-serif;text-transform:uppercase;border-bottom:3px solid var(--red);padding-bottom:6px;margin-bottom:10px}
-.fila{display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin-bottom:11px;text-transform:uppercase}
-.fila b{font-weight:800;font-size:19px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.fila em{font:400 22px/1 'Anton',sans-serif;color:var(--yellow);font-style:normal}
-.barra{grid-column:1/-1;height:9px;background:repeating-linear-gradient(90deg,var(--red) 0 6px,transparent 6px 9px)}
-.vacio{border:2px dashed var(--line);padding:28px 16px;text-align:center;color:var(--muted)}
-.vacio strong{display:block;font:italic 400 54px/1 'Anton',sans-serif;color:var(--red)}
-.hist{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:13px 4px;border-bottom:1px solid var(--line);align-items:center}
-.hist h4{font:800 21px/1.05 'Barlow Condensed',sans-serif;text-transform:uppercase}
-.hist .meta{grid-column:1;font:500 11px/1.4 'IBM Plex Mono',monospace;color:var(--muted)}
-.hist .res{grid-row:1/3;grid-column:2;font:400 32px 'Anton',sans-serif;color:var(--yellow);text-align:right}
-.borrar{grid-column:2;justify-self:end;font:700 11px 'IBM Plex Mono',monospace;color:var(--muted);padding:4px 0}
-.borrar.sure{color:#fff;background:var(--red);padding:4px 8px}
-footer{margin:50px 0 30px;border-top:3px solid var(--red);padding-top:16px;text-align:center;font:500 11px/1.6 'IBM Plex Mono',monospace;color:var(--muted)}
-footer strong{display:block;font:italic 400 30px 'Archivo Black',sans-serif;color:var(--paper)} footer b{color:var(--red)}
-.hero{border:1px solid var(--line);border-radius:22px;padding:24px}
-.aviso{border-left:0;border-radius:12px;padding:11px 15px;margin-bottom:18px}
-/* formulario */
-.form{border:1px solid #262626;border-radius:22px;padding:22px;gap:20px 14px}
-label,legend{font-size:11px;color:var(--muted)}
-input[type=text],input[type=number],input[type=date]{background:#232323;border:1px solid transparent;border-radius:12px;padding:12px 14px;font-size:19px}
-input:focus{border-color:var(--yellow)}
-.opc span{border:1px solid #333;border-radius:14px;background:#202020;padding:12px 10px}
-.opc input:checked+span{background:var(--red);border-color:var(--red)}
-.guardar{border-radius:16px;box-shadow:none}
-.guardar:active{transform:none;box-shadow:none;filter:brightness(.9)}
-/* mi archivo */
-.cifras{border:0;gap:10px}
-.cifra{border:1px solid #262626;border-radius:18px}
-.cifra strong,.hist .res,.fila em{font-variant-numeric:tabular-nums}
-.tabla{background:var(--panel);border:1px solid #262626;border-radius:18px;padding:16px 16px 6px}
-.barra{height:8px;border-radius:99px;background:var(--red)}
-.hist{background:var(--panel);border:1px solid #262626;border-radius:16px;padding:13px 16px;margin-bottom:8px}
-.vacio{border-radius:18px}
-.borrar.sure{border-radius:8px}
-/* Jornada en lista */
-.lista,.dia,.filtros{max-width:760px;margin-left:auto;margin-right:auto}
-.dia{display:flex;align-items:center;gap:8px;margin-bottom:12px}
-.dia button{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--line);border-radius:10px;color:var(--paper)}
-.dia button:hover{border-color:var(--yellow);color:var(--yellow)}
-.dia .hoy{width:auto;padding:0 14px;font:700 11px 'IBM Plex Mono',monospace}
-.dia output{flex:1;text-align:center;font:italic 400 24px/1 'Anton',sans-serif;text-transform:uppercase}
-.filtros{display:flex;gap:8px;overflow-x:auto;margin-bottom:14px;padding-bottom:4px}
-.pill{flex:none;padding:8px 14px;border:1px solid var(--line);border-radius:99px;font:700 12px 'IBM Plex Mono',monospace;color:var(--muted)}
-.pill:hover{color:var(--paper);border-color:#666}
-.pill[aria-pressed=true]{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
-.pill.orden{margin-left:auto}
-.comp-card{border:1px solid #2a2a2a;border-radius:12px;background:var(--panel);margin-bottom:12px;overflow:hidden}
-.comp-head{width:100%;display:flex;align-items:center;gap:10px;padding:12px 14px;border-left:5px solid var(--red);text-align:left;font:400 18px/1 'Anton',sans-serif;text-transform:uppercase;letter-spacing:.02em}
-.comp-head:hover{background:#1f1f1f}
-.comp-head .n{margin-left:auto;font:500 11px 'IBM Plex Mono',monospace;color:var(--muted);font-variant-numeric:tabular-nums}
-.comp-head svg{color:var(--muted);transition:transform .15s}
-.comp-head[aria-expanded=false] svg{transform:rotate(-90deg)}
-/* fila: hora/estado | local | vs | visitante | acción */
-.fila-p{display:grid;grid-template-columns:52px 1fr 36px 1fr 36px;align-items:center;gap:6px;padding:10px 12px 10px 6px;border-top:1px dotted #3a3a3a;font-variant-numeric:tabular-nums}
-.fp-hora{display:flex;flex-direction:column;align-items:center;gap:3px;font:400 20px/1 'Anton',sans-serif;color:var(--yellow)}
-.fp-hora small{font:700 8px 'IBM Plex Mono',monospace;color:var(--muted)}
-.est-f,.est-f small{color:#8a857c}
-.est-v,.est-v small{color:var(--red)}
-.est-v small::before{content:"";display:inline-block;width:6px;height:6px;margin-right:3px;border-radius:50%;background:var(--red)}
-.fp-local,.fp-visita{font:800 17px/1.05 'Barlow Condensed',sans-serif;text-transform:uppercase;overflow-wrap:anywhere}
-.fp-local{text-align:right}
-.fp-vs{text-align:center;font:500 11px 'IBM Plex Mono',monospace;color:var(--muted)}
-.fp-add{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;color:var(--muted)}
-.fp-add:hover{border-color:var(--yellow);color:var(--yellow)}
-.vacio-dia{border:1px dashed var(--line);border-radius:12px;padding:26px 16px;text-align:center;color:var(--muted)}
-@media (min-width:560px){.fila-p{grid-template-columns:56px 1fr 72px 1fr 40px}}
+*{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
-@media (min-width:700px){.cifras{grid-template-columns:repeat(4,1fr)}.cifra:first-child{grid-column:span 2}}
-/* ---- celular (menos de 560px) ---- */
-@media (max-width:559px){
-  /* cabecera: mismo estilo, apilada para que el logo entre completo */
-  .mast .wrap{flex-direction:column;align-items:flex-start;gap:10px}
-  .logo{font-size:min(13.5vw,64px)}
-  .lema{text-align:left;font-size:20px}
-  .lema br{display:none}
-  /* pestañas */
-  .tab{display:flex;flex-direction:column;justify-content:center;min-height:54px;padding:10px 4px 8px;font-size:14px;line-height:1.05}
-  .tab small{display:none}
-  /* portadas */
-  .hero{min-height:160px;padding:18px}
-  .hero .num{font-size:110px;top:-8px}
-  .hero h1{font-size:clamp(40px,13vw,56px)}
-  .hero p{font-size:17px}
-  /* jornada: equipos apilados, sin cortar palabras */
-  .dia output{font-size:20px;white-space:nowrap}
-  .filtros{scrollbar-width:none}
-  .filtros::-webkit-scrollbar{display:none}
-  .fila-p{grid-template-columns:52px 1fr 36px;grid-template-areas:"h l a" "h v a";row-gap:3px}
-  .fp-hora{grid-area:h}
-  .fp-local{grid-area:l;text-align:left}
-  .fp-visita{grid-area:v}
-  .fp-add{grid-area:a;justify-self:center}
-  .fp-vs{display:none}
-  .fp-local,.fp-visita{font-size:19px;overflow-wrap:normal}
-  /* formulario: goles lado a lado, el resto a ancho completo */
-  .form{grid-template-columns:1fr 1fr;padding:16px}
-  .campo:nth-child(-n+2),.campo:nth-child(n+5){grid-column:1/-1}
-  input[type=date]{-webkit-appearance:none;appearance:none;min-height:50px}
-  .guardar{font-size:22px}
-  .cifra{padding:14px 12px}
-}
+body{position:relative;min-height:100vh;overflow-x:hidden;background:var(--bg);color:var(--blanco);font:600 18px/1.25 'Barlow Condensed',sans-serif}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:3px solid var(--amarillo);outline-offset:2px}
 
-/* Fotos de tu versión original, sutiles y debajo del texto */
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,14,14,.92),rgba(14,14,14,.45)),var(--foto) center/cover;filter:grayscale(.4) contrast(1.1)}
-.hero p{color:#d8d3c8}
-#v-jornada .hero{--foto:url("https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1200&q=80")}
-#v-agregar .hero{--foto:url("https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=1200&q=80")}
-#v-archivo .hero{--foto:url("https://images.unsplash.com/photo-1508098682722-e99c643e7f0b?auto=format&fit=crop&w=1200&q=80")}
-.sello{position:absolute;right:18px;bottom:18px;border:2px solid var(--yellow);border-radius:6px;color:var(--yellow);padding:8px 10px;font:700 11px/1.3 'IBM Plex Mono',monospace;text-align:center;transform:rotate(8deg)}
-/* Bloque editorial del final de la jornada */
-.editorial{max-width:760px;min-height:150px;margin:26px auto 0;position:relative;overflow:hidden;border-radius:12px;background:var(--red);display:flex;align-items:flex-end}
-.editorial::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.2)),url("https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=1200&q=80") center/cover;opacity:.8;filter:grayscale(.3) contrast(1.15)}
-.ed-txt{position:relative;padding:22px}
-.ed-txt small{font:500 10px 'IBM Plex Mono',monospace;color:var(--yellow)}
-.ed-txt h3{margin-top:6px;font:400 clamp(30px,8vw,38px)/.95 'Anton',sans-serif;text-transform:uppercase}
-.ed-num{position:absolute;right:16px;bottom:-22px;font:italic 400 110px/1 'Anton',sans-serif;color:rgba(255,255,255,.2)}
-.firma-archivo90 {
-  text-align: center;
-  padding: 25px 10px;
-  margin-top: 35px;
-  color: #f5e51b;
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 3px;
-  opacity: 0.75;
-  border-top: 1px solid rgba(245, 229, 27, 0.25);
+/* Encabezado */
+.mast{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:110px;background:var(--rojo);position:relative}
+.mast::before,.mast::after{content:"";position:absolute;left:0;right:0;height:3px;background:var(--amarillo);z-index:2}
+.mast::before{top:9px}.mast::after{bottom:8px}
+.estadio{height:100%;max-width:230px;background-color:#3a1012;background-size:cover;background-position:center}
+.estadio.izq{clip-path:polygon(0 0,88% 0,100% 100%,0 100%)}
+.estadio.der{justify-self:end;width:100%;clip-path:polygon(12% 0,100% 0,100% 100%,0 100%)}
+.logo{padding:0 24px;font:italic 400 clamp(40px,7vw,86px)/1 'Archivo Black',sans-serif;letter-spacing:-.05em;transform:skew(-8deg);text-shadow:4px 4px 0 var(--bg)}
+.logo b{color:var(--amarillo)}
+
+/* Navegación diagonal */
+.nav{position:fixed;top:190px;left:0;width:210px;z-index:3;display:grid;gap:14px}
+.tab{height:76px;padding:8px 30px 0 12px;background:var(--rojo);color:var(--blanco);font:italic 400 19px/1.05 'Archivo Black',sans-serif;letter-spacing:-.03em;text-transform:uppercase;text-shadow:2px 2px 0 #000;transform:skewY(-15deg);clip-path:polygon(0 0,100% 0,86% 100%,0 100%);box-shadow:inset 0 3px 0 var(--amarillo),inset 0 -3px 0 var(--amarillo)}
+.tab:hover{background:#b9151a}
+.tab[aria-selected=true]{background:var(--amarillo);color:#0b0b0b;text-shadow:none;box-shadow:inset 8px 0 0 var(--rojo)}
+
+/* Recortes laterales (acompañan, no tapan) */
+.recorte{position:absolute;z-index:0;width:calc((100vw - 780px)/2);max-width:280px;background-color:var(--panel);background-size:cover;background-position:center top;filter:contrast(1.1) saturate(.85)}
+.r-zidane{left:-10px;top:385px;height:360px;transform:rotate(-9deg)}
+.r-grafico{right:-14px;top:135px;height:300px;transform:rotate(-8deg)}
+.r-maradona{right:-6px;top:410px;height:340px;transform:rotate(7deg);box-shadow:0 0 18px #000}
+.r-ronaldo{left:-12px;top:730px;height:320px;transform:rotate(7deg)}
+.r-bernabeu{right:-10px;top:735px;height:240px;transform:rotate(-6deg)}
+.r-extra{right:-14px;top:960px;height:300px;transform:rotate(5deg)}
+.r-final{left:-10px;top:120px;height:300px;transform:rotate(-7deg)}
+.r-abajo{left:-10px;top:1070px;height:300px;transform:rotate(-7deg)}
+
+/* Panel central */
+.panel{position:relative;z-index:1;width:min(750px,100% - 430px);margin:16px auto 30px;padding:10px;background:var(--panel);min-height:320px}
+.titulo{font:italic 400 30px/1 'Anton',sans-serif;text-transform:uppercase;border-bottom:3px solid var(--rojo);padding:6px 0;margin-bottom:12px}
+.dia{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.dia button{width:38px;height:38px;border:1px solid #3a3a3a;border-radius:8px;font-size:22px}
+.dia .hoy{width:auto;padding:0 12px;font:700 11px 'IBM Plex Mono',monospace}
+.dia output{flex:1;text-align:center;font:italic 400 26px 'Anton',sans-serif;text-transform:uppercase}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.pill{padding:7px 14px;border:1px solid #3a3a3a;border-radius:99px;font:700 12px 'IBM Plex Mono',monospace;color:var(--muted)}
+.pill[aria-pressed=true]{background:var(--amarillo);border-color:var(--amarillo);color:#000}
+.pill.orden{margin-left:auto}
+
+/* Partidos */
+.comp-card{border:1px solid #2d2d2d;border-radius:8px;overflow:hidden;margin-bottom:10px;background:#1b1b1b}
+.comp-head{width:100%;display:flex;align-items:center;gap:10px;padding:11px 14px;border-left:5px solid var(--rojo);text-align:left;font:400 18px 'Anton',sans-serif;text-transform:uppercase;background:var(--gris)}
+.comp-head .n{margin-left:auto;font:500 11px 'IBM Plex Mono',monospace;color:var(--muted)}
+.comp-head[aria-expanded=false] svg{transform:rotate(-90deg)}
+.fila-p{display:grid;grid-template-columns:52px 1fr 56px 1fr 36px;align-items:center;gap:8px;padding:11px 10px;border-top:1px solid #2d2d2d}
+.fp-hora{display:grid;justify-items:center;font:400 20px/1.1 'Anton',sans-serif}
+.fp-hora small{font:700 9px 'IBM Plex Mono',monospace;color:var(--muted)}
+.est-f{color:#8a857c}
+.est-v,.est-v small{color:var(--rojo)}
+.fp-local,.fp-visita{min-width:0;font-weight:800;text-transform:uppercase}
+.fp-local{text-align:right}
+.fp-vs{text-align:center;font:700 13px 'IBM Plex Mono',monospace}
+.fp-add{width:32px;height:32px;display:grid;place-items:center;border:1px solid #3a3a3a;border-radius:50%}
+.fp-add:hover{border-color:var(--amarillo);color:var(--amarillo)}
+.vacio-dia,.vacio{padding:26px 14px;text-align:center;border:1px dashed #3a3a3a;color:var(--muted)}
+.vacio strong{display:block;font:italic 400 48px 'Anton',sans-serif;color:var(--rojo)}
+
+/* Formulario y archivo */
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.full,fieldset{grid-column:1/-1;min-width:0}
+.campo,legend{display:grid;gap:5px;font:700 11px 'IBM Plex Mono',monospace;color:var(--amarillo)}
+.campo input{width:100%;min-width:0;padding:10px;background:var(--gris);border:0;border-bottom:3px solid #3a3a3a;font:600 19px 'Barlow Condensed',sans-serif;color:var(--blanco)}
+fieldset{border:0;display:flex;flex-wrap:wrap;gap:8px}
+legend{margin-bottom:6px}
+.opc{flex:1 1 130px;position:relative}
+.opc input{position:absolute;opacity:0}
+.opc span{display:block;padding:10px;text-align:center;background:var(--gris);border:2px solid #333;text-transform:uppercase}
+.opc input:checked+span{background:var(--rojo);border-color:var(--amarillo)}
+.opc input:focus-visible+span{outline:3px solid var(--amarillo)}
+.guardar{width:100%;padding:12px;background:var(--amarillo);color:#000;font:400 22px 'Anton',sans-serif;text-transform:uppercase}
+#nuevo{margin-bottom:14px}
+.cifras{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:18px}
+.cifra{padding:12px;background:var(--gris)}
+.cifra strong{display:block;font:400 42px/1 'Anton',sans-serif;color:var(--amarillo)}
+.cifra span{font:700 10px 'IBM Plex Mono',monospace;color:var(--muted)}
+.tablas{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:18px}
+.tabla h3{font:400 20px 'Anton',sans-serif;text-transform:uppercase;border-bottom:3px solid var(--rojo);margin-bottom:8px}
+.fila{display:grid;grid-template-columns:1fr auto;gap:2px 8px;margin-bottom:8px;text-transform:uppercase}
+.fila em{font-style:normal;color:var(--amarillo)}
+.barra{grid-column:1/-1;height:6px;background:var(--rojo)}
+.hist{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:12px;margin-bottom:8px;background:var(--gris);border-left:5px solid var(--rojo);text-transform:uppercase}
+.hist .meta{grid-column:1;font:500 11px/1.5 'IBM Plex Mono',monospace;color:var(--muted)}
+.hist .res{grid-column:2;grid-row:1/3;font:400 28px 'Anton',sans-serif;color:var(--amarillo)}
+.borrar{grid-column:2;font:700 11px 'IBM Plex Mono',monospace;color:var(--muted)}
+.borrar.sure{background:var(--rojo);color:#fff;padding:4px 8px}
+footer{margin-top:24px;text-align:center;font:500 10px 'IBM Plex Mono',monospace;color:#77736c}
+
+/* Pantallas medianas y celular */
+@media (max-width:1099px){
+  .recorte{display:none}
+  .nav{position:sticky;top:0;width:auto;grid-template-columns:repeat(3,1fr);gap:4px;padding:8px;background:var(--bg)}
+  .tab{height:56px;padding:0 10px;font-size:14px;transform:none;clip-path:polygon(8% 0,100% 0,92% 100%,0 100%)}
+  .panel{width:min(800px,100% - 16px);margin-top:8px}
+}
+@media (max-width:559px){
+  .mast{height:84px;grid-template-columns:1fr auto 1fr}
+  .logo{font-size:min(11vw,48px);padding:0 8px}
+  .fila-p{grid-template-columns:48px 1fr auto 34px;grid-template-areas:"h l s a" "h v s a";gap:4px 8px}
+  .fp-hora{grid-area:h}.fp-local{grid-area:l;text-align:left}.fp-visita{grid-area:v}.fp-vs{grid-area:s}.fp-add{grid-area:a}
+  .dia output{font-size:20px}
+  .cifras{grid-template-columns:1fr 1fr}
+  .form{grid-template-columns:1fr}
 }
